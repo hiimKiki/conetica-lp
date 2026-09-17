@@ -1,0 +1,135 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "Conetica — Connecting hearts and ideas" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <slot />
+    </div>
+</body>
+</html>
+
+<style is:global>
+    :root {
+        --bg-navy: #0B132B;
+        --card-navy: #1C2541;
+        --text-white: #F8F9FA;
+        --text-muted: #8D99AE;
+        --accent-teal: #48BFE3;
+        --accent-gold: #F3C68F;
+        --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-navy);
+        color: var(--text-white);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding: 0 20px;
+    }
+
+    .container {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 80px 0;
+    }
+
+    section {
+        margin-bottom: 50px;
+    }
+
+    h2 {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 8px;
+    }
+
+    .card {
+        background-color: var(--card-navy);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 28px;
+        transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+        border-color: rgba(72, 191, 227, 0.3);
+    }
+
+    .card h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-white);
+    }
+
+    .card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: var(--accent-teal);
+        color: var(--bg-navy);
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .status-badge {
+        display: inline-block;
+        font-size: 0.8rem;
+        color: var(--accent-gold);
+        background: rgba(243, 198, 143, 0.06);
+        padding: 4px 10px;
+        border-radius: 4px;
+        margin-top: 12px;
+    }
+
+    footer {
+        margin-top: 80px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+</style>

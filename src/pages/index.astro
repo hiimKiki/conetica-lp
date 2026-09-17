@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+    <!-- Header / Hero -->
+    <header>
+        <div class="brand-meta">Conetica — an independent project by Miki Kimura</div>
+        <h1>Conetica</h1>
+        <div class="tagline">Connecting hearts and ideas.</div>
+        <div class="pillars">Education × Technology × Heart</div>
+        <p class="hero-desc">Conetica explores how technology can help people learn, create, and connect.</p>
+    </header>
+
+    <!-- Current Research -->
+    <section>
+        <h2>Current Research</h2>
+        <div class="card">
+            <h3>Independent Language Teacher Survey</h3>
+            <p>I'm researching how independent language teachers manage their teaching businesses, including student acquisition, bookings, payments, and student management.</p>
+            <a href="#" class="btn">Take the Survey &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Exploring / Active Projects -->
+    <section>
+        <h2>Exploring</h2>
+        <div class="card">
+            <h3>TutorHub</h3>
+            <p>A potential operating SaaS for independent language teachers.</p>
+            <div class="status-badge">Currently in research and validation</div>
+        </div>
+    </section>
+
+    <!-- About Kiki -->
+    <section>
+        <h2>About</h2>
+        <div class="card creator-info">
+            <h3>Miki Kimura (Kiki)</h3>
+            <p class="role">Software Engineer / Independent Project Creator</p>
+            <p class="bio">Building independent projects at the intersection of education, technology, and human connection through Conetica.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>&copy; Conetica</div>
+        <div>Designed with intent</div>
+    </footer>
+</Layout>
+
+<style>
+    header {
+        margin-bottom: 60px;
+    }
+
+    .brand-meta {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+        color: var(--text-white);
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+        color: var(--accent-teal);
+        margin-bottom: 24px;
+        font-weight: 400;
+    }
+
+    .pillars {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 0.9rem;
+        color: var(--accent-gold);
+        background: rgba(243, 198, 143, 0.08);
+        padding: 6px 14px;
+        border-radius: 20px;
+        margin-bottom: 32px;
+        border: 1px solid rgba(243, 198, 143, 0.15);
+    }
+
+    .hero-desc {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 580px;
+    }
+
+    .creator-info h3 {
+        font-size: 1.1rem;
+        color: var(--text-white);
+        margin-bottom: 4px;
+    }
+
+    .creator-info .role {
+        font-size: 0.9rem;
+        color: var(--accent-teal);
+        margin-bottom: 12px;
+    }
+
+    .creator-info .bio {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 2.4rem; }
+    }
+</style>
