@@ -1,4 +1,13 @@
 ---
+/**
+ * @file src/layouts/Layout.astro
+ * @description Conetica Studio 全ページ共通レイアウト。
+ *              英語（EN）／日本語（JA）の表示切り替え機能（localStorage保存対応）と、
+ *              ダークネイビー基調の共通デザインシステムを提供する。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026 Conetica Studio. All rights reserved.
+ */
+
 interface Props {
   title?: string;
 }
@@ -7,19 +16,53 @@ const { title = "Conetica — Connecting hearts and ideas" } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-current-lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
+        <!-- 言語切り替えトグル（EN / JA） -->
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+        </div>
+
         <slot />
     </div>
+
+    <!-- 言語切り替え＆保存スクリプト -->
+    <script is:inline>
+        const htmlEl = document.documentElement;
+        const buttons = document.querySelectorAll('[data-set-lang]');
+
+        function applyLang(lang) {
+            const safeLang = lang === 'ja' ? 'ja' : 'en';
+            htmlEl.setAttribute('data-current-lang', safeLang);
+            htmlEl.setAttribute('lang', safeLang);
+            localStorage.setItem('conetica-lang', safeLang);
+
+            buttons.forEach((btn) => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === safeLang);
+            });
+        }
+
+        // 初回読み込み時：保存済み設定があれば優先、なければ英語（en）
+        const savedLang = localStorage.getItem('conetica-lang') || 'en';
+        applyLang(savedLang);
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                applyLang(btn.getAttribute('data-set-lang'));
+            });
+        });
+    </script>
 </body>
 </html>
 
@@ -34,6 +77,10 @@ const { title = "Conetica — Connecting hearts and ideas" } = Astro.props;
         --border-color: rgba(255, 255, 255, 0.08);
     }
 
+    html {
+        scroll-behavior: smooth;
+    }
+
     * {
         box-sizing: border-box;
         margin: 0;
@@ -43,16 +90,59 @@ const { title = "Conetica — Connecting hearts and ideas" } = Astro.props;
     body {
         background-color: var(--bg-navy);
         color: var(--text-white);
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         padding: 0 20px;
     }
 
+    /* 言語切り替えによる表示制御 */
+    html[data-current-lang="en"] [data-lang="ja"],
+    html[data-current-lang="ja"] [data-lang="en"] {
+        display: none !important;
+    }
+
     .container {
         max-width: 680px;
         margin: 0 auto;
-        padding: 80px 0;
+        padding: 40px 0 80px;
+    }
+
+    /* 言語トグルボタン */
+    .lang-switcher {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 32px;
+        font-size: 0.85rem;
+    }
+
+    .lang-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 500;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+        color: var(--text-white);
+    }
+
+    .lang-btn.is-active {
+        color: var(--accent-teal);
+        border-color: rgba(72, 191, 227, 0.35);
+        background: rgba(72, 191, 227, 0.08);
+    }
+
+    .lang-sep {
+        color: rgba(255, 255, 255, 0.2);
     }
 
     section {

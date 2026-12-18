@@ -1,0 +1,318 @@
+---
+/**
+ * @file src/components/WebStudioSection.astro
+ * @description Conetica Studio 親サイト向けのローカルビジネスWeb制作案内セクション（EN / JA 対応）。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026 Conetica Studio. All rights reserved.
+ */
+
+interface Props {
+  demoUrl?: string;
+  contactEmail?: string;
+  instagramUrl?: string;
+}
+
+const {
+  demoUrl = 'https://demo-salon.conetica.studio',
+  contactEmail = 'hello@conetica.studio',
+  instagramUrl = 'https://instagram.com/conetica.studio',
+} = Astro.props;
+
+const benefits = [
+  {
+    titleEn: 'Built for Mobile & Speed',
+    titleJa: 'スマホ最適化＆高速表示',
+    descEn:
+      'Most clients visit from Instagram on their phones. Our sites load almost instantly so they can check your prices and book without waiting.',
+    descJa:
+      'Instagramから訪れるお客様のほとんどがスマホ閲覧です。待ち時間なくメニューや料金を確認し、そのまま予約へ進める設計です。',
+  },
+  {
+    titleEn: 'Direct Booking Integration',
+    titleJa: '既存の予約システムと連携',
+    descEn:
+      'Keep using Fresha, Timely, Square, or Booksy. We connect your booking links cleanly throughout the site with zero hassle.',
+    descJa:
+      'Fresha・Timely・Square・Booksy など、今お使いの予約ツールをそのまま活かして、自然な導線でサイトに組み込みます。',
+  },
+  {
+    titleEn: 'No Bloated Monthly Fees',
+    titleJa: '高額な月額プラットフォーム費なし',
+    descEn:
+      'Engineered with modern static architecture so you own your site outright without paying high platform fees every month.',
+    descJa:
+      'モダンな静的サイト技術で構築するため、重たい管理費や高額な月額課金に縛られず、安心して長く運用できます。',
+  },
+];
+
+const packages = [
+  {
+    nameEn: 'Launch Package',
+    nameJa: 'ローンチパッケージ（制作買い切り）',
+    price: '$650 AUD',
+    noteEn: 'Introductory rate (reg. $950 AUD)',
+    noteJa: 'モニター価格（通常 $950 AUD）',
+    features: [
+      { en: 'Custom-branded responsive website', ja: 'ブランドに合わせたレスポンシブ設計' },
+      { en: 'Interactive service menu & pricing setup', ja: 'タブ切替付きメニュー・料金表' },
+      { en: 'Direct links to booking system & Instagram', ja: '予約システム・Instagramへの導線設置' },
+      { en: 'Google Maps, opening hours & mobile optimisation', ja: 'Googleマップ・営業時間・スマホ最適化' },
+    ],
+  },
+  {
+    nameEn: 'Care & Updates Plan',
+    nameJa: '保守・更新サポートプラン',
+    price: '$79 AUD / mo',
+    noteEn: 'Optional — peace of mind after launch',
+    noteJa: '任意契約 — 公開後の安心サポート',
+    features: [
+      { en: 'Managed high-speed hosting & SSL security', ja: '高速ホスティング＆SSLセキュリティ管理' },
+      { en: 'Up to 2 menu, pricing, or photo updates / month', ja: '月2回までのメニュー・料金・写真差し替え' },
+      { en: 'Priority email or DM support', ja: 'メール／DMでの優先サポート' },
+    ],
+  },
+];
+---
+
+<section id="web-studio">
+  <h2>
+    <span data-lang="en">Conetica Web Studio</span>
+    <span data-lang="ja">Conetica Web制作サービス</span>
+  </h2>
+
+  <!-- イントロダクション＆強み -->
+  <div class="card ws-block">
+    <h3>
+      <span data-lang="en">Thoughtful Websites for Local Salons &amp; Studios</span>
+      <span data-lang="ja">地域サロンの魅力を伝える、心地よいWebサイト</span>
+    </h3>
+    <p>
+      <span data-lang="en">
+        Stop relying solely on Instagram or paying for slow, outdated websites. We craft clean,
+        fast, mobile-first sites tailored for hair, brow, lash, and wellness studios.
+      </span>
+      <span data-lang="ja">
+        Instagramだけの集客や、重たくて古いサイトから卒業しませんか。美容室・アイブロウ・まつげ・
+        ウェルネスサロン向けに、洗練されたモバイルファーストのサイトを制作します。
+      </span>
+    </p>
+
+    <div class="ws-benefits">
+      {
+        benefits.map((item) => (
+          <div class="ws-benefit-item">
+            <h4>
+              <span data-lang="en">{item.titleEn}</span>
+              <span data-lang="ja">{item.titleJa}</span>
+            </h4>
+            <p>
+              <span data-lang="en">{item.descEn}</span>
+              <span data-lang="ja">{item.descJa}</span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- デモサイト紹介カード -->
+  <div class="card ws-block ws-demo-card">
+    <div class="status-badge ws-badge">
+      <span data-lang="en">Featured Concept Demo</span>
+      <span data-lang="ja">制作デモ・見本サイト</span>
+    </div>
+    <h3>Atelier Lumina — Brow, Lash &amp; Skin Studio</h3>
+    <p>
+      <span data-lang="en">
+        A live example featuring scroll animations, interactive category tabs, mobile-first
+        pricing tables, and seamless booking links.
+      </span>
+      <span data-lang="ja">
+        スクロール演出、カテゴリ切替メニュー、スマホで見やすい料金表、予約導線を組み込んだ
+        実際のデモサイトをご確認いただけます。
+      </span>
+    </p>
+    <a href={demoUrl} target="_blank" rel="noopener noreferrer" class="btn">
+      <span data-lang="en">View Live Demo &rarr;</span>
+      <span data-lang="ja">デモサイトを見る &rarr;</span>
+    </a>
+  </div>
+
+  <!-- 料金パッケージ比較 -->
+  <div class="ws-pricing-grid ws-block">
+    {
+      packages.map((pkg) => (
+        <div class="card ws-price-card">
+          <h3>
+            <span data-lang="en">{pkg.nameEn}</span>
+            <span data-lang="ja">{pkg.nameJa}</span>
+          </h3>
+          <div class="ws-price">{pkg.price}</div>
+          <div class="ws-price-note">
+            <span data-lang="en">{pkg.noteEn}</span>
+            <span data-lang="ja">{pkg.noteJa}</span>
+          </div>
+          <ul class="ws-features">
+            {pkg.features.map((feature) => (
+              <li>
+                <span class="ws-check" aria-hidden="true">✓</span>
+                <span data-lang="en">{feature.en}</span>
+                <span data-lang="ja">{feature.ja}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- お問い合わせ導線 -->
+  <div class="card ws-cta">
+    <h3>
+      <span data-lang="en">Want to see how your salon could look?</span>
+      <span data-lang="ja">まずはお気軽にご相談ください</span>
+    </h3>
+    <p>
+      <span data-lang="en">
+        Send us your Instagram handle and booking link—we&rsquo;ll put together a free,
+        no-obligation preview concept for your studio.
+      </span>
+      <span data-lang="ja">
+        Instagramアカウントと予約リンクをお送りいただければ、あなたのサロンをイメージした
+        無料の簡易プレビュー案を作成いたします。
+      </span>
+    </p>
+    <div class="ws-actions">
+      <a href={`mailto:${contactEmail}`} class="btn">
+        <span data-lang="en">Email Us &rarr;</span>
+        <span data-lang="ja">メールで相談 &rarr;</span>
+      </a>
+      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="ws-btn-outline">
+        <span data-lang="en">Message on Instagram</span>
+        <span data-lang="ja">InstagramでDMを送る</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ws-block {
+    margin-bottom: 18px;
+  }
+
+  .ws-badge {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .ws-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .ws-benefit-item h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    margin-bottom: 4px;
+  }
+
+  .ws-benefit-item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+  }
+
+  .ws-demo-card {
+    border-color: rgba(72, 191, 227, 0.25);
+  }
+
+  .ws-pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ws-price-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .ws-price-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .ws-price {
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--accent-teal);
+    line-height: 1.2;
+  }
+
+  .ws-price-note {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+
+  .ws-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .ws-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.45;
+  }
+
+  .ws-check {
+    color: var(--accent-teal);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .ws-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .ws-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ws-btn-outline:hover {
+    border-color: var(--accent-teal);
+    background-color: rgba(72, 191, 227, 0.08);
+  }
+
+  @media (max-width: 600px) {
+    .ws-pricing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

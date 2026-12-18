@@ -1,57 +1,145 @@
 ---
+/**
+ * @file src/pages/index.astro
+ * @description Conetica Studio のメインランディングページ（EN / JA 切り替え対応）。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026 Conetica Studio. All rights reserved.
+ */
+
 import Layout from '../layouts/Layout.astro';
+import WebStudioSection from '../components/WebStudioSection.astro';
 ---
 
 <Layout>
     <!-- Header / Hero -->
     <header>
-        <div class="brand-meta">Conetica — an independent project by Miki Kimura</div>
+        <div class="brand-meta">
+            <span data-lang="en">Conetica — an independent studio by Miki Kimura</span>
+            <span data-lang="ja">Conetica — 木村光希の個人制作スタジオ</span>
+        </div>
         <h1>Conetica</h1>
-        <div class="tagline">Connecting hearts and ideas.</div>
-        <div class="pillars">Education × Technology × Heart</div>
-        <p class="hero-desc">Conetica explores how technology can help people learn, create, and connect.</p>
+        <div class="tagline">
+            <span data-lang="en">Connecting hearts and ideas.</span>
+            <span data-lang="ja">心とアイデアをつなぐ。</span>
+        </div>
+        <div class="pillars">Education &times; Technology &times; Heart</div>
+        <p class="hero-desc">
+            <span data-lang="en">
+                Crafting fast, thoughtful websites for local salons &amp; studios—while exploring
+                how technology helps people learn, create, and connect.
+            </span>
+            <span data-lang="ja">
+                地域の美容・ウェルネスサロン向けに、高速で心地よいWebサイトを制作しながら、
+                テクノロジーで「学ぶ・創る・つながる」を支えるプロジェクトを展開しています。
+            </span>
+        </p>
+
+        <!-- クイックナビゲーション -->
+        <nav aria-label="Quick navigation" class="quick-nav">
+            <a
+                href="https://demo-salon.conetica.studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+            >
+                <span data-lang="en">View Live Demo &rarr;</span>
+                <span data-lang="ja">デモサイトを見る &rarr;</span>
+            </a>
+            <a href="#web-studio" class="nav-pill">
+                <span data-lang="en">Web Studio</span>
+                <span data-lang="ja">Web制作</span>
+            </a>
+            <a href="#exploring" class="nav-pill">
+                <span data-lang="en">Exploring</span>
+                <span data-lang="ja">開発中の企画</span>
+            </a>
+            <a href="#about" class="nav-pill">
+                <span data-lang="en">About</span>
+                <span data-lang="ja">プロフィール</span>
+            </a>
+        </nav>
     </header>
 
-    <!-- Current Research -->
-    <section>
-        <h2>Current Research</h2>
-        <div class="card">
-            <h3>Independent Language Teacher Survey</h3>
-            <p>I'm researching how independent language teachers manage their teaching businesses, including student acquisition, bookings, payments, and student management.</p>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc3j4dNgy1fIsxNHlehjIIu9xZSmlu89055ICa8B6w62p6Seg/viewform?usp=sharing&ouid=101315586309945104587" target="_blank" rel="noopener noreferrer" class="btn">Take the Survey &rarr;</a>
-        </div>
-    </section>
+    <!-- Main: Web Studio -->
+    <WebStudioSection
+        demoUrl="https://demo-salon.conetica.studio"
+        contactEmail="hello@conetica.studio"
+        instagramUrl="https://instagram.com/conetica.studio"
+    />
 
     <!-- Exploring / Active Projects -->
-    <section>
-        <h2>Exploring</h2>
+    <section id="exploring">
+        <h2>
+            <span data-lang="en">Exploring</span>
+            <span data-lang="ja">開発・検証中のプロジェクト</span>
+        </h2>
         <div class="card">
             <h3>TutorHub</h3>
-            <p>A potential operating SaaS for independent language teachers.</p>
-            <div class="status-badge">Currently in research and validation</div>
+            <p>
+                <span data-lang="en">A potential operating SaaS for independent language teachers.</span>
+                <span data-lang="ja">個人で活動する語学教師向けの運営サポートSaaS構想。</span>
+            </p>
+            <div class="status-badge">
+                <span data-lang="en">Currently in research and validation</span>
+                <span data-lang="ja">現在リサーチ・検証中</span>
+            </div>
         </div>
     </section>
 
-    <!-- About Kiki -->
-    <section>
-        <h2>About</h2>
-        <div class="card creator-info">
-            <h3>Miki Kimura (Kiki)</h3>
-            <p class="role">Software Engineer / Independent Project Creator</p>
-            <p class="bio">Building independent projects at the intersection of education, technology, and human connection through Conetica.</p>
+    <!-- About Kiki & Support -->
+    <section id="about">
+        <h2>
+            <span data-lang="en">About</span>
+            <span data-lang="ja">プロフィール</span>
+        </h2>
+        <div class="about-grid">
+            <div class="card creator-info">
+                <h3>Miki Kimura (Kiki)</h3>
+                <p class="role">
+                    <span data-lang="en">Software Engineer / Independent Project Creator</span>
+                    <span data-lang="ja">ソフトウェアエンジニア / 個人プロジェクトクリエイター</span>
+                </p>
+                <p class="bio">
+                    <span data-lang="en">
+                        Building independent projects at the intersection of education, technology,
+                        and human connection through Conetica. Based in Brisbane, Australia.
+                    </span>
+                    <span data-lang="ja">
+                        オーストラリア・ブリスベンを拠点に、「教育・テクノロジー・人のつながり」を軸とした
+                        Web制作および個人開発プロジェクトを手がけています。
+                    </span>
+                </p>
+            </div>
+
+            <div class="card creator-info">
+                <h3>Mea Sasaki (Emma)</h3>
+                <p class="role">
+                    <span data-lang="en">Support / Collaborator</span>
+                    <span data-lang="ja">サポート・協力</span>
+                </p>
+                <p class="bio">
+                    <span data-lang="en">
+                        Assisting with communications and project support at Conetica.
+                    </span>
+                    <span data-lang="ja">
+                        Coneticaの運営・コミュニケーション面のサポートを担当。
+                    </span>
+                </p>
+            </div>
         </div>
     </section>
+
 
     <!-- Footer -->
     <footer>
-        <div>&copy; Conetica</div>
+        <div>&copy; 2026 Conetica Studio</div>
         <div>Designed with intent</div>
     </footer>
 </Layout>
 
 <style>
     header {
-        margin-bottom: 60px;
+        margin-bottom: 64px;
     }
 
     .brand-meta {
@@ -87,14 +175,42 @@ import Layout from '../layouts/Layout.astro';
         background: rgba(243, 198, 143, 0.08);
         padding: 6px 14px;
         border-radius: 20px;
-        margin-bottom: 32px;
+        margin-bottom: 28px;
         border: 1px solid rgba(243, 198, 143, 0.15);
     }
 
     .hero-desc {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         color: var(--text-muted);
         max-width: 580px;
+        margin-bottom: 28px;
+        line-height: 1.7;
+    }
+
+    .quick-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-white);
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 9px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+        border-color: var(--accent-teal);
+        background-color: rgba(72, 191, 227, 0.08);
     }
 
     .creator-info h3 {
@@ -115,7 +231,21 @@ import Layout from '../layouts/Layout.astro';
         margin-bottom: 0;
     }
 
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
     @media (max-width: 600px) {
-        h1 { font-size: 2.4rem; }
+        .about-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 2.4rem;
+        }
     }
 </style>
