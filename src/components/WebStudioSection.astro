@@ -3,7 +3,7 @@
  * @file src/components/WebStudioSection.astro
  * @description Conetica Studio 親サイト向けのローカルビジネスWeb制作案内セクション（EN / JA 対応）。
  * @author Conetica Studio
- * @copyright Copyright (c) 2026 Conetica Studio. All rights reserved.
+ * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
  */
 
 interface Props {
@@ -50,25 +50,29 @@ const packages = [
     nameEn: 'Launch Package',
     nameJa: 'ローンチパッケージ（制作買い切り）',
     price: '$650 AUD',
-    noteEn: 'Founding client rate (first 3 salons) · No GST charged',
-    noteJa: 'モニター価格（先着3サロン限定）・GST非課税',
+    noteEn: 'Founding client rate (first 3 salons)',
+    noteJa: 'モニター価格（先着3サロン限定）',
+    taxNoteEn: 'GST not registered — no GST charged',
+    taxNoteJa: 'GST未登録・非課税',
     features: [
       { en: 'Custom-branded responsive website', ja: 'ブランドに合わせたレスポンシブ設計' },
       { en: 'Interactive service menu & pricing setup', ja: 'タブ切替付きメニュー・料金表' },
       { en: 'Direct links to booking system & Instagram', ja: '予約システム・Instagramへの導線設置' },
       { en: 'Google Maps, opening hours & mobile optimisation', ja: 'Googleマップ・営業時間・スマホ最適化' },
-      { en: '2 pre-launch revision rounds & 14-day bug-fix window', ja: '公開前の修正2回まで＆公開後14日間の不具合対応' },
+      { en: '2 pre-launch revisions & 14-day bug-fix window', ja: '公開前修正2回・14日間の不具合対応' },
     ],
   },
   {
     nameEn: 'Care & Updates Plan',
     nameJa: '保守・更新サポートプラン',
     price: '$79 AUD / mo',
-    noteEn: 'Optional · Month-to-month, no lock-in · No GST charged',
-    noteJa: '任意契約・月単位更新（最低期間なし）・GST非課税',
+    noteEn: 'Optional · Month-to-month, no lock-in',
+    noteJa: '任意契約・月単位更新（最低期間なし）',
+    taxNoteEn: 'GST not registered — no GST charged',
+    taxNoteJa: 'GST未登録・非課税',
     features: [
-      { en: 'Hosting setup, basic uptime & SSL monitoring', ja: 'ホスティング設定・稼働＆SSL監視サポート' },
-      { en: 'Up to 2 minor updates / month (30 min each, no rollover)', ja: '月2回までの軽微な更新（各30分以内・繰越不可）' },
+      { en: 'Hosting setup, uptime & SSL monitoring', ja: 'ホスティング設定・稼働＆SSL監視' },
+      { en: 'Up to 2 minor updates / mo (30 min, no rollover)', ja: '月2回更新（各30分・繰越不可）' },
       { en: 'Priority email support', ja: 'メールでの優先サポート' },
     ],
   },
@@ -142,31 +146,52 @@ const packages = [
 
   <!-- 料金パッケージ比較 -->
   <div class="ws-pricing-grid ws-block">
-    {
-      packages.map((pkg) => (
-        <div class="card ws-price-card">
-          <h3>
-            <span data-lang="en">{pkg.nameEn}</span>
-            <span data-lang="ja">{pkg.nameJa}</span>
-          </h3>
-          <div class="ws-price">{pkg.price}</div>
-          <div class="ws-price-note">
-            <span data-lang="en">{pkg.noteEn}</span>
-            <span data-lang="ja">{pkg.noteJa}</span>
-          </div>
-          <ul class="ws-features">
-            {pkg.features.map((feature) => (
-              <li>
-                <span class="ws-check" aria-hidden="true">✓</span>
-                <span data-lang="en">{feature.en}</span>
-                <span data-lang="ja">{feature.ja}</span>
-              </li>
-            ))}
-          </ul>
+  {
+    packages.map((pkg) => (
+      <div class="card ws-price-card">
+        <h3>
+          <span data-lang="en">{pkg.nameEn}</span>
+          <span data-lang="ja">{pkg.nameJa}</span>
+        </h3>
+        <div class="ws-price">{pkg.price}</div>
+        <div class="ws-price-note">
+          <span data-lang="en">{pkg.noteEn}</span>
+          <span data-lang="ja">{pkg.noteJa}</span>
+          <span class="ws-price-tax" data-lang="en">{pkg.taxNoteEn}</span>
+          <span class="ws-price-tax" data-lang="ja">{pkg.taxNoteJa}</span>
         </div>
-      ))
-    }
+        <ul class="ws-features">
+          {pkg.features.map((feature) => (
+            <li>
+              <span class="ws-check" aria-hidden="true">✓</span>
+              <span data-lang="en">{feature.en}</span>
+              <span data-lang="ja">{feature.ja}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
   </div>
+
+  <ul class="ws-price-footnotes">
+    <li>
+      <span data-lang="en">* Founding rate requires portfolio display &amp; a brief testimonial.</span>
+      <span data-lang="ja">※ モニター価格は実績掲載・簡単なご感想へのご協力が条件です。</span>
+    </li>
+    <li>
+      <span data-lang="en">* Domain registration &amp; renewal are paid directly in your own name.</span>
+      <span data-lang="ja">※ ドメイン取得・更新費はご依頼者様名義でのお支払いです。</span>
+    </li>
+    <li>
+      <span data-lang="en">* Care Plan can be cancelled anytime with 14 days' email notice.</span>
+      <span data-lang="ja">※ 月額保守は次回請求日の14日前までにメールで解約できます。</span>
+    </li>
+    <li>
+      <span data-lang="en">* Ad-hoc minor updates: $45 AUD / request ($75 AUD / hr for larger edits).</span>
+      <span data-lang="ja">※ 未契約時のスポット更新：1回 $45 AUD（大きな変更は $75 AUD／時）</span>
+    </li>
+  </ul>
 
   <!-- お問い合わせ導線 -->
   <div class="card ws-cta">
@@ -230,6 +255,26 @@ const packages = [
 
   .ws-demo-card {
     border-color: rgba(72, 191, 227, 0.25);
+  }
+
+  /* GST非課税のサブ表記（ws-price-note内の2行目） */
+  .ws-price-tax {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.78rem;
+    opacity: 0.65;
+  }
+
+  /* カード下の注記を小さく・控えめに整える */
+  .ws-price-footnotes {
+    list-style: none;
+    margin: 12px 0 18px; /* 上12px（カード寄り）・下18px（他セクションと同間隔） */
+    padding: 0 4px;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--text-muted);
   }
 
   .ws-pricing-grid {
