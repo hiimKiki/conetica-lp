@@ -1,0 +1,206 @@
+---
+/**
+ * @file src/components/Navbar.astro
+ * @description Conetica Studio のナビゲーションバー。全ページ共通で使用される。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
+ */
+
+const pathname = Astro.url.pathname;
+const isWeb    = pathname.startsWith('/web');
+---
+
+<nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand" aria-label="Conetica Studio Home">
+            <img src="/images/logo.png" alt="Conetica Studio" class="nav-logo" />
+            <span class="nav-wordmark">
+                <span class="nav-title">Conetica</span>
+                <span class="nav-studio">STUDIO</span>
+            </span>
+        </a>
+
+        <div class="nav-right">
+            <div class="nav-links">
+                {isWeb ? (
+                    <>
+                        <a href="/web#demo" class="nav-link">
+                            <span data-lang="en">Demo</span>
+                            <span data-lang="ja">デモ</span>
+                        </a>
+                        <a href="/web#pricing" class="nav-link">
+                            <span data-lang="en">Pricing</span>
+                            <span data-lang="ja">料金</span>
+                        </a>
+                        <a href="/web#contact" class="nav-link">
+                            <span data-lang="en">Contact</span>
+                            <span data-lang="ja">相談</span>
+                        </a>
+                        <a href="/web#maker" class="nav-link">
+                            <span data-lang="en">Creator</span>
+                            <span data-lang="ja">制作者</span>
+                        </a>
+                    </>
+                ) : (
+                    <>
+                        <a href="/#projects" class="nav-link">
+                            <span data-lang="en">Projects</span>
+                            <span data-lang="ja">プロジェクト</span>
+                        </a>
+                        <a href="/#about" class="nav-link">
+                            <span data-lang="en">About</span>
+                            <span data-lang="ja">プロフィール</span>
+                        </a>
+                    </>
+                )}
+            </div>
+
+            <!-- 言語切り替えトグル（EN / JA） -->
+            <div class="lang-switcher" role="group" aria-label="Language switcher">
+                <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-set-lang="ja">日本語</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- トップへスクロール -->
+<script is:inline>
+    const navBrand = document.querySelector('.nav-brand');
+    navBrand?.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (window.location.pathname === '/') {
+            e.preventDefault();
+            history.replaceState(null, '', '/');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+</script>
+
+<style>
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(11, 19, 43, 0.85); /* --bg-navy を半透明化 */
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+        max-width: 720px; /* コンテンツ幅 680px + 左右 padding 20px×2 */
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-white);
+        flex-shrink: 0;
+    }
+
+    .nav-logo {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+    }
+
+    .nav-wordmark {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+    }
+
+    .nav-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .nav-studio {
+        font-size: 0.62rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 0.82rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        color: var(--accent-teal);
+        font-weight: 500;
+    }
+
+    /* 元のトグルデザインをそのまま移植 */
+    .lang-switcher {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+    }
+
+    .lang-btn {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+        color: var(--text-white);
+    }
+
+    .lang-btn.is-active {
+        color: var(--accent-teal);
+        border-color: rgba(72, 191, 227, 0.35);
+        background: rgba(72, 191, 227, 0.08);
+    }
+
+    .lang-sep {
+        color: rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 640px) {
+        .nav-links {
+            display: none;
+        }
+    }
+</style>

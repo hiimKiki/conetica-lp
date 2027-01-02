@@ -1,0 +1,56 @@
+---
+/**
+ * @file src/components/Footer.astro
+ * @description Conetica Studio 全ページ共通フッター。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
+ */
+---
+
+<!-- Footer -->
+<footer>
+    <div class="footer-left">
+        <div>&copy; 2026–2027 Conetica Studio</div>
+        <div class="footer-meta">
+        Brisbane, QLD, Australia &middot; ABN:&nbsp;31&nbsp;649&nbsp;149&nbsp;446
+        </div>
+    </div>
+    <div class="footer-tagline">Website crafted by Conetica Studio</div>
+</footer>
+
+<style>
+    footer {
+        margin-top: 80px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+    }
+
+    .footer-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .footer-meta {
+        font-size: 0.75rem;
+        opacity: 0.75;
+    }
+
+    .footer-tagline {
+        white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+        footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>

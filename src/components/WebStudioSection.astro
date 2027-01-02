@@ -1,7 +1,7 @@
 ---
 /**
  * @file src/components/WebStudioSection.astro
- * @description Conetica Studio 親サイト向けのローカルビジネスWeb制作案内セクション（EN / JA 対応）。
+ * @description Conetica Studio /web ページ向けのローカルビジネスWeb制作案内セクション（EN / JA 対応）。
  * @author Conetica Studio
  * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
  */
@@ -19,348 +19,491 @@ const {
 } = Astro.props;
 
 const benefits = [
-  {
-    titleEn: 'Built for Mobile & Speed',
-    titleJa: 'スマホ最適化＆高速表示',
-    descEn:
-      'Most clients visit from Instagram on their phones. Our sites load almost instantly so they can check your prices and book without waiting.',
-    descJa:
-      'Instagramから訪れるお客様のほとんどがスマホ閲覧です。待ち時間なくメニューや料金を確認し、そのまま予約へ進める設計です。',
-  },
-  {
-    titleEn: 'Direct Booking Integration',
-    titleJa: '既存の予約システムと連携',
-    descEn:
-      'Keep using Fresha, Timely, Square, or Booksy. We connect your booking links cleanly throughout the site with zero hassle.',
-    descJa:
-      'Fresha・Timely・Square・Booksy など、今お使いの予約ツールをそのまま活かして、自然な導線でサイトに組み込みます。',
-  },
-  {
-    titleEn: 'No Bloated Monthly Fees',
-    titleJa: '高額な月額プラットフォーム費なし',
-    descEn:
-      'Engineered with modern static architecture so you own your site outright without paying high platform fees every month.',
-    descJa:
-      'モダンな静的サイト技術で構築するため、重たい管理費や高額な月額課金に縛られず、安心して長く運用できます。',
-  },
+    {
+        titleEn: 'Built for Mobile & Speed',
+        titleJa: 'スマホ最適化＆高速表示',
+        descEn:
+            'Most clients visit from Instagram on their phones. My sites load quickly so visitors can check your prices and book without waiting.',
+        descJa:
+            'Instagramから訪れるお客様のほとんどがスマホ閲覧です。待ち時間なくメニューや料金を確認し、そのまま予約へ進める設計です。',
+    },
+    {
+        titleEn: 'Direct Booking Integration',
+        titleJa: '既存の予約システムと連携',
+        descEn:
+            'Keep using Fresha, Timely, Square, or Booksy. I connect your booking links cleanly throughout the site with zero hassle.',
+        descJa:
+            'Fresha・Timely・Square・Booksy など、今お使いの予約ツールをそのまま活かして、自然な導線でサイトに組み込みます。',
+    },
+    {
+        titleEn: 'No Bloated Monthly Fees',
+        titleJa: '高額な月額プラットフォーム費なし',
+        descEn:
+            'Built to be lightweight and low-maintenance, so you can keep your site running without being locked into expensive monthly platform fees.',
+        descJa:
+            '表示が軽く維持しやすい構成のため、サイトを持つだけの高額な月額サービスに縛られず、安心して長く運用できます。',
+    },
 ];
 
 const packages = [
-  {
-    nameEn: 'Launch Package',
-    nameJa: 'ローンチパッケージ（制作買い切り）',
-    price: '$650 AUD',
-    noteEn: 'Founding client rate (first 3 salons)',
-    noteJa: 'モニター価格（先着3サロン限定）',
-    taxNoteEn: 'GST not registered — no GST charged',
-    taxNoteJa: 'GST未登録・非課税',
-    features: [
-      { en: 'Custom-branded responsive website', ja: 'ブランドに合わせたレスポンシブ設計' },
-      { en: 'Interactive service menu & pricing setup', ja: 'タブ切替付きメニュー・料金表' },
-      { en: 'Direct links to booking system & Instagram', ja: '予約システム・Instagramへの導線設置' },
-      { en: 'Google Maps, opening hours & mobile optimisation', ja: 'Googleマップ・営業時間・スマホ最適化' },
-      { en: '2 pre-launch revisions', ja: '公開前修正2回' },
-    ],
-  },
-  {
-    nameEn: 'Care & Updates Plan',
-    nameJa: '保守・更新サポートプラン',
-    price: '$79 AUD / mo',
-    noteEn: 'Optional · Month-to-month, no lock-in',
-    noteJa: '任意契約・月単位更新（最低期間なし）',
-    taxNoteEn: 'GST not registered — no GST charged',
-    taxNoteJa: 'GST未登録・非課税',
-    features: [
-      { en: 'Hosting setup, uptime & SSL monitoring', ja: 'ホスティング設定・稼働＆SSL監視' },
-      { en: 'Up to 2 minor updates / mo (30 min, no rollover)', ja: '月2回更新（各30分・繰越不可）' },
-      { en: 'Priority email support', ja: 'メールでの優先サポート' },
-    ],
-  },
+    {
+        nameEn: 'Launch Package',
+        nameJa: 'ローンチパッケージ（制作買い切り）',
+        price: '$650 AUD',
+        noteEn: 'Founding client rate (first 3 salons)',
+        noteJa: 'モニター価格（先着3サロン限定）',
+        taxNoteEn: 'GST not registered — no GST charged',
+        taxNoteJa: 'GST未登録・非課税',
+        features: [
+            { en: 'Custom-branded responsive website', ja: 'ブランドに合わせたレスポンシブ設計' },
+            { en: 'Interactive service menu & pricing setup', ja: 'タブ切替付きメニュー・料金表' },
+            { en: 'Direct links to booking system & Instagram', ja: '予約システム・Instagramへの導線設置' },
+            { en: 'Google Maps, opening hours & mobile optimisation', ja: 'Googleマップ・営業時間・スマホ最適化' },
+            { en: 'Initial hosting setup & live launch', ja: '公開・ホスティング初期設定' },
+            { en: '2 pre-launch revisions', ja: '公開前修正2回' },
+        ],
+    },
+    {
+        nameEn: 'Care & Updates Plan',
+        nameJa: '保守・更新サポートプラン',
+        price: '$79 AUD / mo',
+        noteEn: 'Optional · Month-to-month, no lock-in',
+        noteJa: '任意契約・月単位更新（最低期間なし）',
+        taxNoteEn: 'GST not registered — no GST charged',
+        taxNoteJa: 'GST未登録・非課税',
+        features: [
+            { en: 'Ongoing uptime & security (SSL) checks', ja: 'サイト停止・セキュリティ（SSL）の定期確認' },
+            { en: 'Up to 2 minor updates / mo (30 min, no rollover)', ja: '月2回更新（各30分・繰越不可）' },
+            { en: 'Priority email support', ja: 'メールでの優先サポート' },
+        ],
+    },
 ];
-
 ---
 
-<section id="web-studio">
-  <h2>
-    <span data-lang="en">Conetica Web Studio</span>
-    <span data-lang="ja">Conetica Web制作サービス</span>
-  </h2>
+<!-- ① 選ばれる3つの理由 -->
+<section id="why">
+    <h2>
+        <span data-lang="en">Why Work With Me</span>
+        <span data-lang="ja">選ばれる3つの理由</span>
+    </h2>
 
-  <!-- イントロダクション＆強み -->
-  <div class="card ws-block">
-    <h3>
-      <span data-lang="en">Thoughtful Websites for Local Salons &amp; Studios</span>
-      <span data-lang="ja">地域サロンの魅力を伝える、心地よいWebサイト</span>
-    </h3>
-    <p>
-      <span data-lang="en">
-        Stop relying solely on Instagram or paying for slow, outdated websites. We craft clean,
-        fast, mobile-first sites tailored for hair, brow, lash, and wellness studios.
-      </span>
-      <span data-lang="ja">
-        Instagramだけの集客や、重たくて古いサイトから卒業しませんか。美容室・アイブロウ・まつげ・
-        ウェルネスサロン向けに、洗練されたモバイルファーストのサイトを制作します。
-      </span>
-    </p>
-
-    <div class="ws-benefits">
-      {
-        benefits.map((item) => (
-          <div class="ws-benefit-item">
-            <h4>
-              <span data-lang="en">{item.titleEn}</span>
-              <span data-lang="ja">{item.titleJa}</span>
-            </h4>
-            <p>
-              <span data-lang="en">{item.descEn}</span>
-              <span data-lang="ja">{item.descJa}</span>
-            </p>
-          </div>
-        ))
-      }
+    <!-- 強み（WebHeroとの重複をなくし、要点に絞る） -->
+    <div class="card ws-block">
+        <div class="ws-benefits">
+        {
+            benefits.map((item) => (
+                <div class="ws-benefit-item">
+                    <h4>
+                        <span data-lang="en">{item.titleEn}</span>
+                        <span data-lang="ja">{item.titleJa}</span>
+                    </h4>
+                    <p>
+                        <span data-lang="en">{item.descEn}</span>
+                        <span data-lang="ja">{item.descJa}</span>
+                    </p>
+                </div>
+            ))
+        }
+        </div>
     </div>
-  </div>
+</section>
 
-  <!-- デモサイト紹介カード -->
-  <div class="card ws-block ws-demo-card">
+<!-- ② デモサイト -->
+<section id="demo">
+    <!-- デモサイト紹介カード -->
+    <h2>
+    <span data-lang="en">Concept Demo</span>
+    <span data-lang="ja">デモサイト</span>
+    </h2>
+    <div id="demo" class="card ws-block ws-demo-card">
     <div class="status-badge ws-badge">
-      <span data-lang="en">Featured Concept Demo</span>
-      <span data-lang="ja">制作デモ・見本サイト</span>
+        <span data-lang="en">Featured Concept Demo</span>
+        <span data-lang="ja">制作デモ・見本サイト</span>
     </div>
-    <h3>DemoSalon(Concept Demo) — Brow, Lash &amp; Skin Studio</h3>
+    <h3>DemoSalon (Concept Demo) — Brow, Lash &amp; Skin Studio</h3>
     <p>
-      <span data-lang="en">
+        <span data-lang="en">
         A live example featuring scroll animations, interactive category tabs, mobile-first
         pricing tables, and seamless booking links.
-      </span>
-      <span data-lang="ja">
+        </span>
+        <span data-lang="ja">
         スクロール演出、カテゴリ切替メニュー、スマホで見やすい料金表、予約導線を組み込んだ
         実際のデモサイトをご確認いただけます。
-      </span>
+        </span>
     </p>
     <a href={demoUrl} target="_blank" rel="noopener noreferrer" class="btn">
-      <span data-lang="en">View Live Demo &rarr;</span>
-      <span data-lang="ja">デモサイトを見る &rarr;</span>
+        <span data-lang="en">View Live Demo &rarr;</span>
+        <span data-lang="ja">デモサイトを見る &rarr;</span>
     </a>
-  </div>
+    </div>
+    </section>
 
-  <!-- 料金パッケージ比較 -->
-  <div class="ws-pricing-grid ws-block">
-  {
-    packages.map((pkg) => (
-      <div class="card ws-price-card">
-        <h3>
-          <span data-lang="en">{pkg.nameEn}</span>
-          <span data-lang="ja">{pkg.nameJa}</span>
-        </h3>
-        <div class="ws-price">{pkg.price}</div>
-        <div class="ws-price-note">
-          <span data-lang="en">{pkg.noteEn}</span>
-          <span data-lang="ja">{pkg.noteJa}</span>
-          <span class="ws-price-tax" data-lang="en">{pkg.taxNoteEn}</span>
-          <span class="ws-price-tax" data-lang="ja">{pkg.taxNoteJa}</span>
+    <!-- ③ 料金プラン（注記もこのsectionの中に入れる） -->
+    <section id="pricing">
+    <h2>
+    <span data-lang="en">Pricing</span>
+    <span data-lang="ja">料金プラン</span>
+    </h2>
+    <div id="pricing" class="ws-pricing-grid ws-block">
+    {
+        packages.map((pkg) => (
+        <div class="card ws-price-card">
+            <h3>
+            <span data-lang="en">{pkg.nameEn}</span>
+            <span data-lang="ja">{pkg.nameJa}</span>
+            </h3>
+            <div class="ws-price">{pkg.price}</div>
+            <div class="ws-price-note">
+            <span data-lang="en">{pkg.noteEn}</span>
+            <span data-lang="ja">{pkg.noteJa}</span>
+            <span class="ws-price-tax" data-lang="en">{pkg.taxNoteEn}</span>
+            <span class="ws-price-tax" data-lang="ja">{pkg.taxNoteJa}</span>
+            </div>
+            <ul class="ws-features">
+            {pkg.features.map((feature) => (
+                <li>
+                <span class="ws-check" aria-hidden="true">✓</span>
+                <span data-lang="en">{feature.en}</span>
+                <span data-lang="ja">{feature.ja}</span>
+                </li>
+            ))}
+            </ul>
         </div>
-        <ul class="ws-features">
-          {pkg.features.map((feature) => (
-            <li>
-              <span class="ws-check" aria-hidden="true">✓</span>
-              <span data-lang="en">{feature.en}</span>
-              <span data-lang="ja">{feature.ja}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))
-  }
-  </div>
+        ))
+    }
+    </div>
 
-  <ul class="ws-price-footnotes">
+    <ul class="ws-price-footnotes">
     <li>
-      <span data-lang="en">* Founding rate requires portfolio display &amp; a brief testimonial.</span>
-      <span data-lang="ja">※ モニター価格は実績掲載・簡単なご感想へのご協力が条件です。</span>
+        <span data-lang="en">* Founding rate requires portfolio display &amp; a brief testimonial.</span>
+        <span data-lang="ja">※ モニター価格は実績掲載・簡単なご感想へのご協力が条件です。</span>
     </li>
     <li>
-      <span data-lang="en">* Domain registration &amp; renewal are paid directly in your own name.</span>
-      <span data-lang="ja">※ ドメイン取得・更新費はご依頼者様名義でのお支払いです。</span>
+        <span data-lang="en">* Domain registration &amp; renewal are paid directly in your own name.</span>
+        <span data-lang="ja">※ ドメイン取得・更新費はご依頼者様名義でのお支払いです。</span>
     </li>
     <li>
-      <span data-lang="en">* Care Plan can be cancelled anytime with 14 days' email notice.</span>
-      <span data-lang="ja">※ 月額保守は次回請求日の14日前までにメールで解約できます。</span>
+        <span data-lang="en">* Care Plan can be cancelled anytime with 14 days' email notice.</span>
+        <span data-lang="ja">※ 月額保守は次回請求日の14日前までにメールで解約できます。</span>
     </li>
     <li>
-      <span data-lang="en">* Ad-hoc minor updates: $45 AUD / request ($75 AUD / hr for larger edits).</span>
-      <span data-lang="ja">※ 未契約時のスポット更新：1回 $45 AUD（大きな変更は $75 AUD／時）</span>
+        <span data-lang="en">* Ad-hoc minor updates: $45 AUD / request ($75 AUD / hr for larger edits).</span>
+        <span data-lang="ja">※ 未契約時のスポット更新：1回 $45 AUD（大きな変更は $75 AUD／時）</span>
     </li>
-  </ul>
+    </ul>
+    </section>
 
-  <!-- お問い合わせ導線 -->
-  <div class="card ws-cta">
+    <!-- ④ お問い合わせ -->
+    <section id="contact">
+    <h2>
+    <span data-lang="en">Contact</span>
+    <span data-lang="ja">お問い合わせ</span>
+    </h2>
+    <div id="contact" class="card ws-cta">
     <h3>
-      <span data-lang="en">Want to see how your salon could look?</span>
-      <span data-lang="ja">まずはお気軽にご相談ください</span>
+        <span data-lang="en">Want to see how your salon could look?</span>
+        <span data-lang="ja">まずはお気軽にご相談ください</span>
     </h3>
     <p>
-      <span data-lang="en">
-        Send us your Instagram handle and booking link—we&rsquo;ll put together a free,
+        <span data-lang="en">
+        Send me your Instagram handle and booking link—I&rsquo;ll put together a free,
         no-obligation preview concept for your studio.
-      </span>
-      <span data-lang="ja">
+        </span>
+        <span data-lang="ja">
         Instagramアカウントと予約リンクをお送りいただければ、あなたのサロンをイメージした
         無料の簡易プレビュー案を作成いたします。
-      </span>
+        </span>
     </p>
     <div class="ws-actions">
-      <a href={`mailto:${contactEmail}`} class="btn">
-        <span data-lang="en">Email Us &rarr;</span>
+        <a href={`mailto:${contactEmail}`} class="btn">
+        <span data-lang="en">Email Me &rarr;</span>
         <span data-lang="ja">メールで相談 &rarr;</span>
-      </a>
-      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="ws-btn-outline">
+        </a>
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="ws-btn-outline">
         <span data-lang="en">Message on Instagram</span>
         <span data-lang="ja">InstagramでDMを送る</span>
-      </a>
+        </a>
     </div>
-  </div>
+    </div>
+    </section>
+
+    <!-- ⑤ 制作者について -->
+    <section id="maker">
+    <h2>
+        <span data-lang="en">About the Maker</span>
+        <span data-lang="ja">制作者について</span>
+    </h2>
+
+    <div class="card wm-card">
+        <div class="wm-header">
+            <h3>Miki Kimura (Kiki)</h3>
+            <span class="wm-badge">
+                <span data-lang="en">Direct 1-on-1 · Brisbane</span>
+                <span data-lang="ja">1人体制・直接対応 · ブリスベン</span>
+            </span>
+        </div>
+
+        <p class="wm-role">
+            <span data-lang="en">Web Director &amp; Designer · Conetica Studio</span>
+            <span data-lang="ja">Webディレクター・デザイナー / Conetica Studio</span>
+        </p>
+
+        <p class="wm-desc">
+            <span data-lang="en">
+                Before starting Conetica Studio in Brisbane, I spent 3 years at a game company
+                in Japan building clear, engaging interfaces and user flows in deadline-driven
+                teams. Now I handle every website directly—from our first chat through design
+                and launch—with no middlemen or hand-offs.
+            </span>
+            <span data-lang="ja">
+                日本のゲーム会社で3年間、納期を意識したチーム開発のなかで「迷わせない・飽きさせない」画面や導線の設計・実装に携わりました。その経験を活かし、今はブリスベンを拠点に、ご相談からデザイン・公開まで私ひとりで直接担当しています。伝言ゲームや仲介手数料はありません。
+            </span>
+        </p>
+
+        <ul class="wm-points">
+            <li>
+                <span class="wm-dot" aria-hidden="true"></span>
+                <span data-lang="en">Direct communication from first chat to launch</span>
+                <span data-lang="ja">相談から公開までKikiが直接対応</span>
+            </li>
+            <li>
+                <span class="wm-dot" aria-hidden="true"></span>
+                <span data-lang="en">Bilingual support in English &amp; Japanese</span>
+                <span data-lang="ja">英語・日本語のどちらでも相談OK</span>
+            </li>
+            <li>
+                <span class="wm-dot" aria-hidden="true"></span>
+                <span data-lang="en">Clear, jargon-free guidance every step of the way</span>
+                <span data-lang="ja">専門用語に頼らない、わかりやすいご案内</span>
+            </li>
+        </ul>
+
+        <a href="/" class="wm-back-link">
+            <span data-lang="en">See other Conetica projects &rarr;</span>
+            <span data-lang="ja">Coneticaの他の活動・プロフィールを見る &rarr;</span>
+        </a>
+    </div>
 </section>
 
 <style>
-  .ws-block {
-    margin-bottom: 18px;
-  }
-
-  .ws-badge {
-    margin-top: 0;
-    margin-bottom: 12px;
-  }
-
-  .ws-benefits {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .ws-benefit-item h4 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--accent-teal);
-    margin-bottom: 4px;
-  }
-
-  .ws-benefit-item p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 0;
-  }
-
-  .ws-demo-card {
-    border-color: rgba(72, 191, 227, 0.25);
-  }
-
-  /* GST非課税のサブ表記（ws-price-note内の2行目） */
-  .ws-price-tax {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: 0.78rem;
-    opacity: 0.65;
-  }
-
-  /* カード下の注記を小さく・控えめに整える */
-  .ws-price-footnotes {
-    list-style: none;
-    margin: 12px 0 18px; /* 上12px（カード寄り）・下18px（他セクションと同間隔） */
-    padding: 0 4px;
-    display: grid;
-    gap: 0.35rem;
-    font-size: 0.78rem;
-    line-height: 1.55;
-    color: var(--text-muted);
-    text-wrap: pretty;
-  }
-
-  .ws-pricing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .ws-price-card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-  }
-
-  .ws-price-card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 6px;
-  }
-
-  .ws-price {
-    font-size: 1.65rem;
-    font-weight: 600;
-    color: var(--accent-teal);
-    line-height: 1.2;
-  }
-
-  .ws-price-note {
-    font-size: 0.8rem;
-    color: var(--accent-gold);
-    margin-top: 4px;
-    margin-bottom: 16px;
-  }
-
-  .ws-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-
-  .ws-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    line-height: 1.45;
-  }
-
-  .ws-check {
-    color: var(--accent-teal);
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  .ws-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .ws-btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: var(--text-white);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-weight: 500;
-    font-size: 0.9rem;
-    padding: 10px 20px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-
-  .ws-btn-outline:hover {
-    border-color: var(--accent-teal);
-    background-color: rgba(72, 191, 227, 0.08);
-  }
-
-  @media (max-width: 600px) {
-    .ws-pricing-grid {
-      grid-template-columns: 1fr;
+    .ws-block {
+        margin-bottom: 18px;
     }
-  }
+
+    .ws-badge {
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+
+    .ws-benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .ws-benefit-item + .ws-benefit-item {
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .ws-benefit-item h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--accent-teal);
+        margin-bottom: 4px;
+    }
+
+    .ws-benefit-item p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 0;
+    }
+
+    .ws-demo-card {
+        border-color: rgba(72, 191, 227, 0.25);
+    }
+
+    .ws-price-tax {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.78rem;
+        opacity: 0.65;
+    }
+
+    .ws-price-footnotes {
+        list-style: none;
+        margin: 12px 0 18px;
+        padding: 0 4px;
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.78rem;
+        line-height: 1.55;
+        color: var(--text-muted);
+        text-wrap: pretty;
+    }
+
+    .ws-pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .ws-price-card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+    }
+
+    .ws-price-card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+    .ws-price {
+        font-size: 1.65rem;
+        font-weight: 600;
+        color: var(--accent-teal);
+        line-height: 1.2;
+    }
+
+    .ws-price-note {
+        font-size: 0.8rem;
+        color: var(--accent-gold);
+        margin-top: 4px;
+        margin-bottom: 16px;
+    }
+
+    .ws-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .ws-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        line-height: 1.45;
+    }
+
+    .ws-check {
+        color: var(--accent-teal);
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .ws-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .ws-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--text-white);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-weight: 500;
+        font-size: 0.9rem;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ws-btn-outline:hover {
+        border-color: var(--accent-teal);
+        background-color: rgba(72, 191, 227, 0.08);
+    }
+
+    .wm-card {
+        padding: 26px 28px;
+    }
+
+    .wm-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        margin-bottom: 4px;
+    }
+
+    .wm-header h3 {
+        margin-bottom: 0;
+    }
+
+    .wm-badge {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--accent-gold);
+        background: rgba(243, 198, 143, 0.08);
+        border: 1px solid rgba(243, 198, 143, 0.22);
+        padding: 3px 9px;
+        border-radius: 4px;
+    }
+
+    .wm-role {
+        font-size: 0.85rem;
+        color: var(--accent-teal);
+        margin-bottom: 14px;
+    }
+
+    .wm-desc {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+    }
+
+    .wm-points {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 16px;
+        margin-bottom: 18px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.85rem;
+        color: var(--text-white);
+    }
+
+    .wm-points li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .wm-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--accent-teal);
+        flex-shrink: 0;
+    }
+
+    .wm-back-link {
+        display: inline-block;
+        font-size: 0.85rem;
+        color: var(--accent-teal);
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .wm-back-link:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .ws-pricing-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 </style>

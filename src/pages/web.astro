@@ -1,0 +1,26 @@
+---
+/**
+ * @file src/pages/web.astro
+ * @description Conetica Studio のweb制作ページ（EN / JA 切り替え対応）。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
+ */
+
+import Layout           from '../layouts/Layout.astro';
+import WebStudioSection from '../components/WebStudioSection.astro';
+import WebHero          from '../components/WebHero.astro';
+---
+
+<Layout title="Web Studio | Conetica Studio">
+    <WebHero
+        demoHref="#demo"
+        contactHref="#contact"
+    />
+
+    <!-- Main: Web Studio -->
+    <WebStudioSection
+        demoUrl="https://demo-salon.conetica.studio"
+        contactEmail="hello@conetica.studio"
+        instagramUrl="https://instagram.com/conetica.studio"
+    />
+</Layout>

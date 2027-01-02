@@ -1,0 +1,196 @@
+---
+/**
+ * @file src/components/WebHero.astro
+ * @description /web ページのファーストビュー（Hero）セクション。
+ *              Layout.astro のグローバル CSS 変数および .btn と衝突しない構成。
+ * @author Conetica Studio
+ * @copyright Copyright (c) 2026-2027 Conetica Studio. All rights reserved.
+ */
+
+interface Props {
+    demoHref?:     string;
+    contactHref?:  string;
+    demoExternal?: boolean;
+}
+
+const {
+    demoHref     = '#demo',
+    contactHref  = '#contact',
+    demoExternal = false,
+} = Astro.props;
+---
+
+<section class="web-hero">
+    <p class="web-hero-eyebrow">
+        <span data-lang="en">Conetica Web Studio · Brisbane</span>
+        <span data-lang="ja">Conetica Web Studio · ブリスベン</span>
+    </p>
+
+    <h1 class="web-hero-title">
+        <span data-lang="en">Websites that turn visitors into bookings.</span>
+        <span data-lang="ja">検索やSNSから、<br />迷わず予約できるサイトを。</span>
+    </h1>
+
+    <p class="web-hero-desc">
+        <span data-lang="en">
+            Fast, mobile-first websites for local salons &amp; studios—designed and
+            built directly by Miki Kimura in Brisbane, with bilingual EN/JA support.
+        </span>
+        <span data-lang="ja">
+            ブリスベン地域のサロン・スタジオ向けに、スマホで見やすく予約につながりやすいサイトを、木村光希が直接設計・制作します。日英対応も可能です。
+        </span>
+    </p>
+
+    <div class="web-hero-actions">
+        <a
+            href={demoHref}
+            class="hero-btn hero-btn-primary"
+            target={demoExternal ? '_blank' : undefined}
+            rel={demoExternal ? 'noopener noreferrer' : undefined}
+        >
+            <span data-lang="en">See live demo</span>
+            <span data-lang="ja">デモサイトを見る</span>
+        </a>
+        <a href={contactHref} class="hero-btn hero-btn-secondary">
+            <span data-lang="en">Ask about a site</span>
+            <span data-lang="ja">相談・お問い合わせ</span>
+        </a>
+    </div>
+
+    <ul class="web-hero-meta" aria-label="Highlights">
+        <li>
+            <span data-lang="en">Mobile-first design</span>
+            <span data-lang="ja">スマホ最適化</span>
+        </li>
+        <li>
+            <span data-lang="en">Direct 1-on-1 support</span>
+            <span data-lang="ja">1人体制・直接対応</span>
+        </li>
+        <li>
+            <span data-lang="en">EN / JA available</span>
+            <span data-lang="ja">英語・日本語対応</span>
+        </li>
+    </ul>
+</section>
+
+<style>
+    .web-hero {
+        padding: 16px 0 0;
+        /* グローバルの section { margin-bottom: 50px; } をそのまま活用 */
+    }
+
+    .web-hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 18px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: rgba(243, 198, 143, 0.08);
+        border: 1px solid rgba(243, 198, 143, 0.22);
+        color: var(--accent-gold);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .web-hero-title {
+        font-size: clamp(1.75rem, 5.2vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: var(--text-white);
+        margin-bottom: 16px;
+        text-wrap: balance;
+    }
+
+    /* 日本語表示時は文字の詰まりを抑えて読みやすくする */
+    :global(html[data-current-lang="ja"]) .web-hero-title {
+        letter-spacing: 0.01em;
+        line-height: 1.38;
+    }
+
+    .web-hero-desc {
+        max-width: 60ch;
+        font-size: 0.96rem;
+        line-height: 1.75;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+    }
+
+    .web-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 26px;
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 22px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hero-btn-primary {
+        background-color: var(--accent-teal);
+        color: var(--bg-navy);
+        border: 1px solid var(--accent-teal);
+    }
+
+    .hero-btn-primary:hover {
+        opacity: 0.9;
+    }
+
+    .hero-btn-secondary {
+        background-color: var(--card-navy);
+        color: var(--text-white);
+        border: 1px solid var(--border-color);
+    }
+
+    .hero-btn-secondary:hover {
+        border-color: rgba(72, 191, 227, 0.45);
+        color: var(--accent-teal);
+    }
+
+    .web-hero-meta {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+    }
+
+    .web-hero-meta li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .web-hero-meta li::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: var(--accent-teal);
+        opacity: 0.85;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+        .web-hero-actions {
+            flex-direction: column;
+        }
+
+        .hero-btn {
+            width: 100%;
+        }
+    }
+</style>

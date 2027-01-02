@@ -7,7 +7,37 @@
  */
 
 import Layout from '../layouts/Layout.astro';
-import WebStudioSection from '../components/WebStudioSection.astro';
+
+const { webStudioUrl = "/web" } = Astro.props;
+const projects = [
+    {
+        status:   'open', // 'open' = 受付中 / 'wip' = 準備・開発中
+        statusEn: 'Accepting Clients',
+        statusJa: '受付中',
+        titleEn:  'Conetica Web Studio',
+        titleJa:  'Conetica Web制作',
+        descEn:   'Fast, mobile-first websites for local salons & studios in Brisbane, designed and built 1-on-1.',
+        descJa:   'ブリスベン地域の美容・ウェルネスサロン向けに、スマホで見やすく予約につながりやすいサイトを1人体制で制作しています。',
+        href:     '/web',
+        ctaEn:    'View services & pricing →',
+        ctaJa:    'サービス・料金を見る →',
+    },
+    /* 今は全く手を付けていないので非表示
+    {
+        status:   'open', // 'open' = 受付中 / 'wip' = 準備・開発中
+        statusEn: 'Currently in research and validation',
+        statusJa: '現在リサーチ・検証中',
+        titleEn:  'TutorHub',
+        titleJa:  'TutorHub（語学教師向けSaaS構想）',
+        descEn:   'A potential operating SaaS for independent language teachers.',
+        descJa:   '個人で活動する語学教師向けの運営サポートSaaS構想。',
+        href:     '/tutorhub',
+        ctaEn:    'Image of TutorHub →',
+        ctaJa:    'TutorHubのイメージを見る →',
+    },
+    */
+    // これ以降ができたら、同じ形でここにオブジェクトを追加するだけでカードが増えます
+];
 ---
 
 <Layout>
@@ -49,16 +79,8 @@ import WebStudioSection from '../components/WebStudioSection.astro';
         </p>
 
         <!-- クイックナビゲーション -->
+        <!-- ヘッダーを作成したため、クイックナビは一旦非表示にする
         <nav aria-label="Quick navigation" class="quick-nav">
-            <a
-                href="https://demo-salon.conetica.studio"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-            >
-                <span data-lang="en">View Live Demo &rarr;</span>
-                <span data-lang="ja">デモサイトを見る &rarr;</span>
-            </a>
             <a href="#web-studio" class="nav-pill">
                 <span data-lang="en">Web Studio</span>
                 <span data-lang="ja">Web制作</span>
@@ -72,34 +94,48 @@ import WebStudioSection from '../components/WebStudioSection.astro';
                 <span data-lang="ja">プロフィール</span>
             </a>
         </nav>
+    -->
     </header>
 
-    <!-- Main: Web Studio -->
-    <WebStudioSection
-        demoUrl="https://demo-salon.conetica.studio"
-        contactEmail="hello@conetica.studio"
-        instagramUrl="https://instagram.com/conetica.studio"
-    />
-
-    <!-- Exploring / Active Projects -->
-    <section id="exploring">
+    <section id="projects">
         <h2>
-            <span data-lang="en">Exploring</span>
-            <span data-lang="ja">開発・検証中のプロジェクト</span>
+            <span data-lang="en">Projects</span>
+            <span data-lang="ja">取り組み</span>
         </h2>
-        <!-- 現在開発中のものはなし
-        <div class="card">
-            <h3>TutorHub</h3>
-            <p>
-                <span data-lang="en">A potential operating SaaS for independent language teachers.</span>
-                <span data-lang="ja">個人で活動する語学教師向けの運営サポートSaaS構想。</span>
-            </p>
-            <div class="status-badge">
-                <span data-lang="en">Currently in research and validation</span>
-                <span data-lang="ja">現在リサーチ・検証中</span>
-            </div>
+
+        <div class="projects-grid">
+            {projects.map((project) => (
+            <article class="card project-card">
+                <div
+                class:list={[
+                    'status-badge',
+                    'project-badge',
+                    project.status === 'open' ? 'is-open' : 'is-wip',
+                ]}
+                >
+                    <span data-lang="en">{project.statusEn}</span>
+                    <span data-lang="ja">{project.statusJa}</span>
+                </div>
+
+                <h3>
+                    <span data-lang="en">{project.titleEn}</span>
+                    <span data-lang="ja">{project.titleJa}</span>
+                </h3>
+
+                <p>
+                    <span data-lang="en">{project.descEn}</span>
+                    <span data-lang="ja">{project.descJa}</span>
+                </p>
+
+                <div class="project-action">
+                    <a href={project.href} class="btn">
+                        <span data-lang="en">{project.ctaEn}</span>
+                        <span data-lang="ja">{project.ctaJa}</span>
+                    </a>
+                </div>
+            </article>
+            ))}
         </div>
-        -->
     </section>
 
     <!-- About Kiki & Support -->
@@ -113,22 +149,23 @@ import WebStudioSection from '../components/WebStudioSection.astro';
                 <h3>Miki Kimura (Kiki)</h3>
                 <p class="role">
                     <span data-lang="en">
-                        <span style="display:inline-block;">Software Engineer</span> /
+                        <span style="display:inline-block;">Web Director &amp; Designer</span> /
                         <span style="display:inline-block;">Independent Project Creator</span>
                     </span>
                     <span data-lang="ja">
-                        <span style="display:inline-block;">ソフトウェアエンジニア</span> /
+                        <span style="display:inline-block;">Webディレクター &amp; デザイナー</span> /
                         <span style="display:inline-block;">個人プロジェクトクリエイター</span>
                     </span>
                 </p>
                 <p class="bio">
                     <span data-lang="en">
-                        Building independent projects at the intersection of education, technology,
-                        and human connection through Conetica. Based in Brisbane, Australia.
+                        Based in Brisbane, Australia. After 3 years at a game company in Japan designing
+                        clear, engaging interfaces and user flows, I now build fast salon websites and
+                        independent projects through Conetica.
                     </span>
                     <span data-lang="ja">
-                        オーストラリア・ブリスベンを拠点に、「教育・テクノロジー・人のつながり」を軸とした
-                        Web制作および個人開発プロジェクトを手がけています。
+                        オーストラリア・ブリスベン在住。日本のゲーム会社で3年間、迷わず使える画面・導線設計や開発に携わりました。
+                        その経験を活かし、現在はWeb制作と「教育・テクノロジー・人のつながり」を軸とした個人プロジェクトを手がけています。
                     </span>
                 </p>
             </div>
@@ -136,33 +173,22 @@ import WebStudioSection from '../components/WebStudioSection.astro';
             <div class="card creator-info">
                 <h3>Mea Sasaki (Emma)</h3>
                 <p class="role">
-                    <span data-lang="en">Support / Collaborator</span>
-                    <span data-lang="ja">サポート・協力</span>
+                    <span data-lang="en">Communications &amp; Support Collaborator</span>
+                    <span data-lang="ja">広報・運営サポート</span>
                 </p>
                 <p class="bio">
                     <span data-lang="en">
-                        Assisting with communications and project support at Conetica.
+                        Supporting outreach and studio operations behind the scenes. Website design,
+                        development, and client communication are handled directly by Miki.
                     </span>
                     <span data-lang="ja">
-                        Coneticaの運営・コミュニケーション面のサポートを担当。
+                        Coneticaの発信・運営面のサポートを担当しています。
+                        Web制作のご相談・デザイン・公開作業は、すべてMikiが直接対応します。
                     </span>
                 </p>
             </div>
         </div>
     </section>
-
-
-    <!-- Footer -->
-    <footer>
-    <div class="footer-left">
-        <div>&copy; 2026–2027 Conetica Studio</div>
-        <div class="footer-meta">
-        Brisbane, QLD, Australia &middot; ABN:&nbsp;31&nbsp;649&nbsp;149&nbsp;446
-        </div>
-    </div>
-    <div class="footer-tagline">Website crafted by Conetica Studio</div>
-    </footer>
-
 </Layout>
 
 <style>
@@ -271,6 +297,40 @@ import WebStudioSection from '../components/WebStudioSection.astro';
     .nav-pill:hover {
         border-color: var(--accent-teal);
         background-color: rgba(72, 191, 227, 0.08);
+    }
+    /* 1枚ならフル幅、2枚になれば自動で2カラム（スマホは縦1列） */
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+    }
+
+    .project-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .project-badge {
+        align-self: flex-start;
+        margin-top: 0;
+        margin-bottom: 12px;
+    }
+
+    /* 受付中はシアン系、開発中・準備中は既存のゴールド系で視認性を分ける */
+    .project-badge.is-open {
+        color: var(--accent-teal);
+        background: rgba(72, 191, 227, 0.08);
+        border: 1px solid rgba(72, 191, 227, 0.25);
+    }
+
+    .project-badge.is-wip {
+        color: var(--accent-gold);
+        background: rgba(243, 198, 143, 0.08);
+        border: 1px solid rgba(243, 198, 143, 0.22);
+    }
+
+    .project-action {
+        margin-top: auto; /* カードが横並びになったときボタンの高さを下に揃える */
     }
 
     .creator-info h3 {
